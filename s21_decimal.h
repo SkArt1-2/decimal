@@ -1,0 +1,58 @@
+#ifndef S21_DECIMAL_H_
+#define S21_DECIMAL_H_
+
+typedef struct s21_decimal {
+  unsigned int bits[4];
+} s21_decimal;
+
+int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal* result);
+int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal* result);
+int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal* result);
+int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal* result);
+
+int s21_is_less(s21_decimal, s21_decimal);
+int s21_is_less_or_equal(s21_decimal, s21_decimal);
+int s21_is_greater(s21_decimal, s21_decimal);
+int s21_is_greater_or_equal(s21_decimal, s21_decimal);
+int s21_is_equal(s21_decimal, s21_decimal);
+int s21_is_not_equal(s21_decimal, s21_decimal);
+
+int s21_floor(s21_decimal value, s21_decimal* result);
+int s21_round(s21_decimal value, s21_decimal* result);
+int s21_truncate(s21_decimal value, s21_decimal* result);
+int s21_negate(s21_decimal value, s21_decimal* result);
+
+/*
+* Преобразовывает тип int в s21_decimal
+
+* @param src исходное число
+* @param dst куда записываем число
+* @return 0 - OK, 1 - Ошибка конвертации
+*/
+int s21_from_int_to_decimal(int src, s21_decimal* dst);
+/*
+* Преобразовывает тип float в s21_decimal
+
+* @param src исходное число
+* @param dst куда записываем число
+* @return 0 - OK, 1 - Ошибка конвертации
+*/
+int s21_from_float_to_decimal(float src, s21_decimal* dst);
+/*
+* Преобразовывает тип s21_decimal в int
+
+* @param src исходное число
+* @param dst куда записываем число
+* @return 0 - OK, 1 - Ошибка конвертации
+*/
+int s21_from_decimal_to_int(s21_decimal src, int* dst);
+/*
+* Преобразовывает тип s21_decimal в float
+
+* @param src исходное число
+* @param dst куда записываем число
+* @return 0 - OK, 1 - Ошибка конвертации
+*/
+int s21_from_decimal_to_float(s21_decimal src, float* dst);
+
+#endif
